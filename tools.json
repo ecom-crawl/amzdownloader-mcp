@@ -1,0 +1,242 @@
+[
+  {
+    "name": "amz_create_scrape",
+    "title": "Extract Amazon product media",
+    "operation": "createScrape",
+    "method": "POST",
+    "path": "/scrapes",
+    "description": "Extract product images, variant images, and videos. Returns a cached result or an asynchronous job. Costs 1 credit on success, including cache hits. Polling is free. Use an idempotency key for retries.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048,
+          "description": "HTTPS Amazon product URL containing an ASIN."
+        },
+        "include": {
+          "type": "object",
+          "properties": {
+            "productImages": {
+              "type": "boolean",
+              "default": true
+            },
+            "variantImages": {
+              "type": "boolean",
+              "default": true
+            },
+            "productVideos": {
+              "type": "boolean",
+              "default": true
+            },
+            "relatedVideos": {
+              "type": "boolean",
+              "default": true
+            },
+            "creatorVideos": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "renderMode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "static",
+            "interactive"
+          ],
+          "default": "auto"
+        },
+        "refresh": {
+          "type": "boolean",
+          "default": false,
+          "description": "Request fresh extraction instead of an available cached result."
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[!-~]+$",
+          "description": "Reuse for retries of the same request. Replays do not consume additional credits."
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false
+  },
+  {
+    "name": "amz_get_scrape",
+    "title": "Check extraction status",
+    "operation": "getScrape",
+    "method": "GET",
+    "path": "/scrapes/{jobId}",
+    "description": "Check a customer-owned extraction job. Polling does not consume credits.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Customer-owned public job ID."
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true
+  },
+  {
+    "name": "amz_get_scrape_result",
+    "title": "Read extraction result",
+    "operation": "getScrapeResult",
+    "method": "GET",
+    "path": "/scrapes/{jobId}/result",
+    "description": "Read a customer-owned extraction result. Returns pending while the job runs. Result polling does not consume additional credits.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Customer-owned public job ID."
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true
+  },
+  {
+    "name": "amz_get_product_media",
+    "title": "Read cached Amazon media",
+    "operation": "getProductMedia",
+    "method": "GET",
+    "path": "/products/{asin}/media",
+    "description": "Read cached product media without starting extraction. Costs 1 credit on success. Use create scrape to refresh.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "asin": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]{10}$"
+        },
+        "marketplace": {
+          "type": "string",
+          "enum": [
+            "amazon.com",
+            "amazon.ca",
+            "amazon.com.mx",
+            "amazon.com.br",
+            "amazon.co.uk",
+            "amazon.de",
+            "amazon.fr",
+            "amazon.it",
+            "amazon.es",
+            "amazon.nl",
+            "amazon.se",
+            "amazon.pl",
+            "amazon.com.be",
+            "amazon.ie",
+            "amazon.co.jp",
+            "amazon.in",
+            "amazon.com.au",
+            "amazon.sg",
+            "amazon.ae",
+            "amazon.sa",
+            "amazon.com.tr",
+            "amazon.eg",
+            "amazon.co.za"
+          ],
+          "default": "amazon.com"
+        },
+        "include": {
+          "type": "string",
+          "description": "Comma-separated groups: productImages, variantImages, productVideos, relatedVideos, creatorVideos. Defaults to all groups."
+        },
+        "renderMode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "static",
+            "interactive"
+          ],
+          "default": "auto"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[!-~]+$",
+          "description": "Reuse for retries of the same request. Replays do not consume additional credits."
+        }
+      },
+      "required": [
+        "asin"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": true
+  },
+  {
+    "name": "amz_convert_video",
+    "title": "Convert Amazon video to MP4",
+    "operation": "convertVideo",
+    "method": "POST",
+    "path": "/videos/convert",
+    "description": "Convert an Amazon media HLS URL into an MP4 URL. Costs 1 credit on success, including cached conversion results. Use an idempotency key for retries.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 4096,
+          "description": "Amazon media HTTPS URL ending in .m3u8."
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2}$",
+          "description": "Optional two-letter country code."
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[!-~]+$",
+          "description": "Reuse for retries of the same request. Replays do not consume additional credits."
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "readOnly": false
+  },
+  {
+    "name": "amz_get_usage",
+    "title": "Check API credits and limits",
+    "operation": "getUsage",
+    "method": "GET",
+    "path": "/usage",
+    "description": "Read remaining shared customer credits, API usage, and limits. Does not consume credits.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnly": true
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ecom-crawl/amzdownloader",
+  "title": "AmzDownloader",
+  "description": "Extract Amazon product media, inspect extraction jobs, read cached media and convert Amazon video playlists.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://amzdownloader.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer YOUR_AMZDOWNLOADER_API_KEY from your AmzDownloader dashboard.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/ecom-crawl/amzdownloader-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://amzdownloader.com"
+}
