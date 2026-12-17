@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.ecom-crawl/amzdownloader -->
 
 # AmzDownloader MCP
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ecom-crawl-amzdownloader-mcp-1f696cdf/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ecom-crawl-amzdownloader-mcp-1f696cdf)
+
 
 Connect an AI client to the hosted AmzDownloader Streamable HTTP endpoint:
 
